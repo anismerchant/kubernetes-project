@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: frontend:latest
+          image: dockersamples/examplevotingapp_vote
           ports:
             - containerPort: 80
           envFrom:
