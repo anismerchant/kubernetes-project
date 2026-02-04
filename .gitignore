@@ -1,0 +1,45 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+Thumbs.db
+*.swp
+*.swo
+
+# Terraform
+**/.terraform/
+**/.terraform.lock.hcl
+**/*.tfstate
+**/*.tfstate.*
+crash.log
+crash.*.log
+terraform-plan.txt
+terraform-apply.txt
+tfplan
+
+# Kubernetes
+**/kubeconfig*
+.kube/
+**/secret*.yaml
+secrets.yaml
+
+# Env files
+.env
+.env.*
+*.env
+
+# Docker / runtime
+**/docker-compose.override.yml
+
+# Build artifacts
+node_modules/
+vendor/
+dist/
+build/
+out/
+coverage/
+
+# Logs
+*.log
+logs/
+tmp/
