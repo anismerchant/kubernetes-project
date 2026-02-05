@@ -7,7 +7,6 @@ components.
 The goal is to clearly separate **what is built**, **what runs**, and **what
 changes frequently**, following industry best practices.
 
----
 
 ## Architecture Overview
 
@@ -146,6 +145,70 @@ Each object exists to serve a single, well-defined purpose.
   - Pod recreation does not imply data loss
 
 This separation allows the system to be resilient and maintainable.
+
+## Asynchronous Processing Extension (Voting App)
+
+Some applications require **asynchronous processing** to decouple user
+interaction from backend persistence and business logic.
+
+The voting application deployed in this project extends the baseline
+architecture with a **message queue and worker pattern**.
+
+This does not replace the synchronous model — it **augments it**.
+
+### Extended Runtime Flow (Async)
+
+```
+Frontend Pods
+│
+│ HTTP POST /vote
+▼
+Redis Service
+│
+│ Queue (in-memory)
+▼
+Worker Pods
+│
+│ Apply business logic
+▼
+Database Service
+```
+
+### Responsibilities of Added Components
+
+#### Redis (Queue Layer)
+
+- Acts as a lightweight message broker
+- Buffers incoming votes
+- Decouples frontend responsiveness from database writes
+- Enables retry and backpressure handling
+
+Redis is accessed via a Kubernetes **Service**, not directly by pod IP.
+
+#### Worker Pods
+
+- Stateless background processors
+- Consume messages from Redis
+- Apply application-specific logic
+- Persist results to the database
+
+Workers can be scaled independently of frontend or backend services.
+
+### Why This Pattern Is Used
+
+- Improves frontend responsiveness
+- Isolates failure domains
+- Supports burst traffic
+- Reflects real-world production architectures
+
+### Kubernetes Guarantees Remain Unchanged
+
+Even with asynchronous processing:
+
+- All communication still flows through Services
+- Pods remain stateless
+- Persistent data is stored outside pod lifecycles
+- Kubernetes remains the single source of truth for runtime state
 
 ## Failure and Recovery Model
 

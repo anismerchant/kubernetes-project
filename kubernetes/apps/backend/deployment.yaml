@@ -15,9 +15,9 @@ spec:
     spec:
       containers:
         - name: backend
-          image: backend:latest
+          image: dockersamples/examplevotingapp_result
           ports:
-            - containerPort: 8080
+            - containerPort: 80
           envFrom:
             - configMapRef:
                 name: app-config

@@ -18,6 +18,6 @@ spec:
           image: dockersamples/examplevotingapp_vote
           ports:
             - containerPort: 80
-          envFrom:
-            - configMapRef:
-                name: app-config
+          env:
+            - name: BACKEND_URL
+              value: http://backend
